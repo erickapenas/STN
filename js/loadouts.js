@@ -257,6 +257,7 @@ const LoadoutsUI = {
           { key: "lifesteal",    label: "🩸 Lifesteal",                   color: "#ef4444" },
           { key: "shield",       label: "🛡️ Door Shield",                 color: "#38bdf8" },
           { key: "bossstun",     label: "🛡️ Boss Stun",                   color: "#eab308" },
+          { key: "bossmark",     label: "🔔 Boss Mark",                   color: "#ef4444" },
           { key: "exp",          label: `${ICON_EXP} EXP`,                color: "#38bdf8" },
           { key: "clansupplies", label: `${ICON_CLANSUPPLIES} Supplies`,  color: "#f59e0b" },
           { key: "luck",         label: "🔮 Luck",                        color: "#c084fc" },
@@ -731,7 +732,8 @@ const LoadoutsUI = {
       curse:        { label: "Zombie DMG",    icon: "💀",              unit: "%" },
       wish:         { label: "Wish CD",       icon: "🎰",              unit: "s" },
       event:        { label: "Event",         icon: "🍗",              unit: "%" },
-      sting:        { label: "Boss Sting",    icon: "🐝",              unit: "%" }
+      sting:        { label: "Boss Sting",    icon: "🐝",              unit: "%" },
+      bossmark:     { label: "Boss Mark",     icon: "🔔",              unit: "%" }
     };
 
     const buffsSummary = {};
@@ -767,6 +769,22 @@ const LoadoutsUI = {
           petName: entry.petName,
           eff: entry.base,
           pctOfBase: 100
+        }));
+        entryObj.petTotal = list[0].base;
+        entryObj.total = list[0].base;
+        return;
+      }
+
+      if (stat === "bossmark") {
+        // Mini Krampus: marks never stack, only the best one in the house marks
+        const list = buffEntriesByStat[stat].sort((a, b) => b.base - a.base);
+        const entryObj = ensureStat(stat, list[0].label, list[0].icon);
+        entryObj.petCount = list.length;
+        entryObj.noStack = true;
+        entryObj.steps = list.map((entry, i) => ({
+          petName: entry.petName,
+          eff: i === 0 ? entry.base : 0,
+          pctOfBase: i === 0 ? 100 : 0
         }));
         entryObj.petTotal = list[0].base;
         entryObj.total = list[0].base;

@@ -47,6 +47,7 @@ const ITEMS = [
   { name: "Crusher",        role: "DAMAGE",  max: 9,  rarity: "divine",    hex: "#ffffff", img: "images/Crusher.png",       canEvo: true },
   { name: "Golem Forge",    role: "DAMAGE",  max: 9,  rarity: "divine",    hex: "#ffffff", img: "images/GolemForge.png",    canEvo: true },
   { name: "Drone Hangar",   role: "DAMAGE",  max: 9,  rarity: "divine",    hex: "#ffffff", img: "images/DroneHangar.png" },
+  { name: "Sleigh Bomber",  role: "DAMAGE",  max: 9,  rarity: "divine",    hex: "#ffffff", img: "images/SleighBomber.png" },
   { name: "World Ender",    role: "DAMAGE",  max: 8,  rarity: "legendary", hex: "#f59e0b", img: "images/WorldEnder.png" },
   { name: "Samurai",        role: "DAMAGE",  max: 8,  rarity: "legendary", hex: "#f59e0b", img: "images/Samurai.png" },
   { name: "Railgun",        role: "DAMAGE",  max: 8,  rarity: "legendary", hex: "#f59e0b", img: "images/Railgun.png" },
@@ -60,11 +61,13 @@ const ITEMS = [
   { name: "Tesla",          role: "DAMAGE",  max: 8,  rarity: "epic",      hex: "#a855f7", img: "images/Tesla.png",         canEvo: true },
   { name: "Corn Popper",    role: "DAMAGE",  max: 8,  rarity: "epic",      hex: "#a855f7", img: "images/CornPopper.png" },
   { name: "Mortar",         role: "DAMAGE",  max: 8,  rarity: "rare",      hex: "#38bdf8", img: "images/Mortar.png" },
+  { name: "Snowball Launcher", role: "DAMAGE", max: 8, rarity: "rare",     hex: "#38bdf8", img: "images/SnowballLauncher.png" },
   { name: "Flamethrower",   role: "DAMAGE",  max: 8,  rarity: "rare",      hex: "#38bdf8", img: "images/Flamethrower.png",  canEvo: true },
   { name: "Cannon",         role: "DAMAGE",  max: 10, rarity: "rare",      hex: "#38bdf8", img: "images/Cannon.png",        canEvo: true },
   { name: "Turret",         role: "DAMAGE",  max: 10, rarity: "common",    hex: "#22c55e", img: "images/Turret.png",        canEvo: true },
   { name: "Crossbow",       role: "DAMAGE",  max: 10, rarity: "common",    hex: "#22c55e", img: "images/CrossBow.png",      canEvo: true },
 
+  { name: "Aurora Beacon",  role: "SUPPORT", max: 8,  rarity: "legendary", hex: "#f59e0b", img: "images/AuroraBeacon.png" },
   { name: "Medical Base",   role: "SUPPORT", max: 6,  rarity: "epic",      hex: "#a855f7", img: "images/MedicalBase.png" },
   { name: "Military Base",  role: "SUPPORT", max: 6,  rarity: "mythic",    hex: "#ef4444", img: "images/MilitaryBase.png" },
   { name: "Protector Base", role: "SUPPORT", max: 6,  rarity: "epic",      hex: "#a855f7", img: "images/ProtectorBase.png" },
@@ -72,6 +75,7 @@ const ITEMS = [
   { name: "Bank",           role: "FARM",    max: 9,  rarity: "divine",    hex: "#ffffff", img: "images/TheBank.png",       canEvo: true },
   { name: "Void Farm",      role: "FARM",    max: 8,  rarity: "legendary", hex: "#f59e0b", img: "images/VoidFarm.png",      canEvo: true },
   { name: "Vault",          role: "FARM",    max: 8,  rarity: "epic",      hex: "#a855f7", img: "images/Vault.png" },
+  { name: "Cocoa Stand",    role: "FARM",    max: 8,  rarity: "epic",      hex: "#a855f7", img: "images/CocoaStand.png" },
   { name: "Mining Cave",    role: "FARM",    max: 8,  rarity: "rare",      hex: "#38bdf8", img: "images/MiningCave.png" },
   { name: "Money Printer",  role: "FARM",    max: 8,  rarity: "epic",      hex: "#a855f7", img: "images/MoneyPrinter.png",  canEvo: true },
   { name: "Farm",           role: "FARM",    max: 8,  rarity: "common",    hex: "#22c55e", img: "images/Farm.png" },
@@ -81,6 +85,9 @@ const ITEMS = [
   { name: "Turkey",         role: "PET",     max: 5,  rarity: "exclusive", hex: "#f97316", img: "images/Turkey.png" },
   { name: "Pilgrim Bear",   role: "PET",     max: 5,  rarity: "exclusive", hex: "#f97316", img: "images/PilgrimBear.png" },
   { name: "Golden Turkey",  role: "PET",     max: 5,  rarity: "exclusive", hex: "#f97316", img: "images/GoldenTurkey.png" },
+  { name: "Mini Krampus",   role: "PET",     max: 5,  rarity: "exclusive", hex: "#f97316", img: "images/MiniKrampus.png" },
+  { name: "Frost Dragon",   role: "PET",     max: 5,  rarity: "exclusive", hex: "#f97316", img: "images/FrostDragon.png" },
+  { name: "Winter Penguin", role: "PET",     max: 5,  rarity: "exclusive", hex: "#f97316", img: "images/WinterPenguin.png" },
   { name: "Jinx",           role: "PET",     max: 5,  rarity: "divine",    hex: "#ffffff", img: "images/Jinx.png" },
   { name: "Unicorn",        role: "PET",     max: 5,  rarity: "divine",    hex: "#ffffff", img: "images/Unicorn.png" },
   { name: "Lion",           role: "PET",     max: 5,  rarity: "divine",    hex: "#ffffff", img: "images/Lion.png" },
@@ -206,6 +213,7 @@ const TOWER_PLACEMENT_LIMITS = {
   "Crusher": 4,
   "Golem Forge": 2,
   "Drone Hangar": 3,
+  "Sleigh Bomber": 3,
   "World Ender": 6,
   "Samurai": 9,
   "Railgun": 7,
@@ -219,16 +227,19 @@ const TOWER_PLACEMENT_LIMITS = {
   "Tesla": 12,
   "Corn Popper": 12,
   "Mortar": 5,
+  "Snowball Launcher": 14,
   "Flamethrower": 17,
   "Cannon": 16,
   "Turret": 20,
   "Crossbow": 20,
+  "Aurora Beacon": 3,
   "Medical Base": 4,
   "Military Base": 4,
   "Protector Base": 5,
   "Bank": 3,
   "Void Farm": 10,
   "Vault": 4,
+  "Cocoa Stand": 8,
   "Mining Cave": 26,
   "Money Printer": 1,
   "Farm": 20
@@ -351,6 +362,18 @@ const PET_BUFFS = {
     extraBuffs: [
       { stat: "event", label: "Event", value: 70, levels: [30, 40, 50, 60, 70], icon: "🍗" }
     ]
+  },
+  "Winter Penguin": {
+    stat: "startcash", label: "Start Cash", value: 1000, levels: [200, 400, 600, 800, 1000], unit: "$", icon: ICON_STARTCASH,
+    extraBuffs: [
+      { stat: "cash", label: "Cash", value: 20, levels: [10, 12.5, 15, 17.5, 20], icon: "💰" }
+    ]
+  },
+  "Frost Dragon": {
+    stat: "slow", label: "Slow", value: 50, levels: [30, 35, 40, 45, 50], icon: "🧊", noDecay: true
+  },
+  "Mini Krampus": {
+    stat: "bossmark", label: "Boss Mark", value: 400, levels: [200, 250, 300, 350, 400], icon: "🔔", noStack: true
   }
 };
 
@@ -379,6 +402,9 @@ const CLAN_BUFF_DEFS = [
 ];
 
 const SUPPORT_BASE_BUFFS = {
+  "Aurora Beacon": {
+    range:  [10, 13, 16, 19, 22, 26, 30, 35]
+  },
   "Military Base": {
     damage: [15, 20, 25, 30, 35, 40],
     range:  [0, 0, 0, 17, 33, 50]
@@ -391,7 +417,7 @@ const SUPPORT_BASE_BUFFS = {
   }
 };
 
-const IMAGE_VERSION = "8.5";
+const IMAGE_VERSION = "8.6";
 ITEMS.forEach(item => {
   if (item.img && !item.img.includes("?")) {
     item.img = `${item.img}?v=${IMAGE_VERSION}`;

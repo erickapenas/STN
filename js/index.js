@@ -159,6 +159,8 @@ const IndexUI = {
       const hasDrones = levels.some(lv => lv.drones !== undefined);
       const hasCone = levels.some(lv => lv.cone !== undefined);
       const hasZombies = levels.some(lv => lv.zombies !== undefined);
+      const hasRollsOn = levels.some(lv => lv.rollsOn !== undefined);
+      const hasKnock = levels.some(lv => lv.knock !== undefined);
       const hasBarrelsTable = levels.some(lv => lv.barrels !== undefined && lv.rfCooldown !== undefined);
       const hasPoisonTable = levels.some(lv => lv.poisonStack !== undefined);
       const hasCrowsTable = levels.some(lv => lv.crows !== undefined && lv.peckDmg !== undefined);
@@ -168,10 +170,13 @@ const IndexUI = {
       const isGolem = !!details.isGolem;
       const isEconomy = !!details.isEconomy;
       const isFarmPayout = !!details.isFarmPayout;
+      const isWaveFarm = !!details.isWaveFarm;
       const isVoidFarm = !!details.isVoidFarm;
       const isBoostBase = !!details.isBoostBase;
       const isProtectorBase = !!details.isProtectorBase;
+      const isRangeBase = !!details.isRangeBase;
       const isHealBase = !!details.isHealBase;
+      const isSleighBomber = !!details.isSleighBomber;
       const poolMult = details.poolDuration || 1;
       const comboCfg = details.combo || null;
       const superShotCfg = details.superShot || null;
@@ -179,7 +184,8 @@ const IndexUI = {
         const dmg = parseNum(lv.damage);
         const rel = parseNum(lv.reload);
         const droneMult = lv.drones ? (Number(lv.drones) || 1) : 1;
-        let dps = rel > 0 ? (dmg * poolMult * droneMult) / rel : 0;
+        const presentMult = lv.presents ? (Number(lv.presents) || 1) : 1;
+        let dps = rel > 0 ? (dmg * poolMult * droneMult * presentMult) / rel : 0;
         if (lv.crows && lv.peckDmg && lv.peckEvery) {
           const pDmg = parseNum(lv.peckDmg);
           const pRel = parseNum(lv.peckEvery);
@@ -434,6 +440,137 @@ const IndexUI = {
                     <td>TOTAL</td>
                     <td>$${totalMatchCash.toLocaleString()}</td>
                     <td colspan="3">Coins to Max (Lobby Unlock)</td>
+                    <td class="col-unlock-total">${totalUnlockCoins.toLocaleString()}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (levelsWithDps.length > 0 && isRangeBase) {
+        sectionsHtml += `
+          <div class="detail-section">
+            <div class="detail-section-head">
+              <div class="detail-section-title">EVERY LEVEL</div>
+              <div class="detail-section-note">UNLOCK = COINS IN THE LOBBY</div>
+            </div>
+            <div class="detail-table-wrap">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th>LVL</th>
+                    <th>CASH COST</th>
+                    <th>RANGE BUFF</th>
+                    <th>REACH</th>
+                    <th>UNLOCK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${levelsWithDps.map(lv => `
+                    <tr>
+                      <td class="col-lvl">${lv.level}</td>
+                      <td>$${lv.cashCost.toLocaleString()}</td>
+                      <td style="color:#60a5fa; font-weight:700;">${escapeXml(lv.rangeBuff)}</td>
+                      <td>${escapeXml(lv.reach)}</td>
+                      <td class="col-unlock">${lv.unlockCoins === 0 ? "FREE" : lv.unlockCoins.toLocaleString()}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot>
+                  <tr class="detail-table-total">
+                    <td>TOTAL</td>
+                    <td>$${totalMatchCash.toLocaleString()}</td>
+                    <td colspan="2">Coins to Max (Lobby Unlock)</td>
+                    <td class="col-unlock-total">${totalUnlockCoins.toLocaleString()}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (levelsWithDps.length > 0 && isWaveFarm) {
+        sectionsHtml += `
+          <div class="detail-section">
+            <div class="detail-section-head">
+              <div class="detail-section-title">EVERY LEVEL</div>
+              <div class="detail-section-note">UNLOCK = COINS IN THE LOBBY</div>
+            </div>
+            <div class="detail-table-wrap">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th>LVL</th>
+                    <th>CASH COST</th>
+                    <th>EVERY WAVE</th>
+                    <th>BOSS WAVE</th>
+                    <th>BOSS WAVE PAYS</th>
+                    <th>UNLOCK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${levelsWithDps.map(lv => `
+                    <tr>
+                      <td class="col-lvl">${lv.level}</td>
+                      <td>$${lv.cashCost.toLocaleString()}</td>
+                      <td style="color:#4ade80; font-weight:700;">${escapeXml(lv.everyWave)}</td>
+                      <td style="color:#fbbf24;">${escapeXml(lv.bossWave)}</td>
+                      <td style="color:#fbbf24; font-weight:700;">${escapeXml(lv.bossWavePays)}</td>
+                      <td class="col-unlock">${lv.unlockCoins === 0 ? "FREE" : lv.unlockCoins.toLocaleString()}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot>
+                  <tr class="detail-table-total">
+                    <td>TOTAL</td>
+                    <td>$${totalMatchCash.toLocaleString()}</td>
+                    <td colspan="3">Coins to Max (Lobby Unlock)</td>
+                    <td class="col-unlock-total">${totalUnlockCoins.toLocaleString()}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (levelsWithDps.length > 0 && isSleighBomber) {
+        sectionsHtml += `
+          <div class="detail-section">
+            <div class="detail-section-head">
+              <div class="detail-section-title">EVERY LEVEL</div>
+              <div class="detail-section-note">UNLOCK = COINS IN THE LOBBY</div>
+            </div>
+            <div class="detail-table-wrap">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th>LVL</th>
+                    <th>CASH COST</th>
+                    <th>PRESENT</th>
+                    <th>🎁 PRESENTS</th>
+                    <th>FLIES EVERY</th>
+                    <th>FLIGHT DPS</th>
+                    <th>💰 GOLD PRESENT</th>
+                    <th>UNLOCK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${levelsWithDps.map(lv => `
+                    <tr>
+                      <td class="col-lvl">${lv.level}</td>
+                      <td>$${lv.cashCost.toLocaleString()}</td>
+                      <td>${escapeXml(lv.damage)}</td>
+                      <td style="color:#f87171; font-weight:800;">${lv.presents}</td>
+                      <td>${escapeXml(lv.reload)}</td>
+                      <td style="color:#60a5fa;">${formatDps(lv.dps)}</td>
+                      <td style="color:#fbbf24; font-weight:700;">${escapeXml(lv.goldPresent)}</td>
+                      <td class="col-unlock">${lv.unlockCoins === 0 ? "FREE" : lv.unlockCoins.toLocaleString()}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot>
+                  <tr class="detail-table-total">
+                    <td>TOTAL</td>
+                    <td>$${totalMatchCash.toLocaleString()}</td>
+                    <td colspan="5">Coins to Max (Lobby Unlock)</td>
                     <td class="col-unlock-total">${totalUnlockCoins.toLocaleString()}</td>
                   </tr>
                 </tfoot>
@@ -772,7 +909,9 @@ const IndexUI = {
           (hasNozzles ? 1 : 0) +
           (hasDrones ? 1 : 0) +
           (hasCone ? 1 : 0) +
-          (hasZombies ? 1 : 0);
+          (hasZombies ? 1 : 0) +
+          (hasRollsOn ? 1 : 0) +
+          (hasKnock ? 1 : 0);
 
         sectionsHtml += `
           <div class="detail-section">
@@ -805,6 +944,8 @@ const IndexUI = {
                     ${hasNozzles ? `<th>${ICON_NOZZLE} NOZZLES</th>` : ""}
                     ${hasCone ? "<th>🔥 CONE</th>" : ""}
                     ${hasZombies ? "<th>⚡ ZOMBIES</th>" : ""}
+                    ${hasRollsOn ? "<th>❄️ ROLLS ON</th>" : ""}
+                    ${hasKnock ? "<th>💨 KNOCK</th>" : ""}
                     <th>UNLOCK</th>
                   </tr>
                 </thead>
@@ -832,6 +973,8 @@ const IndexUI = {
                       ${hasNozzles ? `<td style="color:#fb923c;">${escapeXml(lv.nozzles)}</td>` : ""}
                       ${hasCone ? `<td style="color:#fb923c;">${escapeXml(lv.cone)}</td>` : ""}
                       ${hasZombies ? `<td style="color:#38bdf8; font-weight:800;">${escapeXml(lv.zombies)}</td>` : ""}
+                      ${hasRollsOn ? `<td style="color:#38bdf8;">${escapeXml(lv.rollsOn)}</td>` : ""}
+                      ${hasKnock ? `<td style="color:#93c5fd;">${escapeXml(lv.knock)}</td>` : ""}
                       <td class="col-unlock">${lv.unlockCoins === 0 ? "FREE" : lv.unlockCoins.toLocaleString()}</td>
                     </tr>
                   `).join("")}

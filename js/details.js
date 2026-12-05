@@ -223,6 +223,47 @@ const INDEX_DETAILS = {
     ]
   },
 
+  "Sleigh Bomber": {
+    tags: ["DIVINE", "PRESENTS"],
+    isSleighBomber: true,
+    summaryStats: [
+      { label: `${ICON_DMG} DAMAGE`,   value: "6,800 → 145,000" },
+      { label: "🎁 PRESENTS",          value: "4 → 8" },
+      { label: `${ICON_RELOAD} FLIES EVERY`, value: "8s → 5.75s" },
+      { label: "💰 PLACE COST",        value: "$25,000" }
+    ],
+    bullets: [
+      "Flies over the path to <strong>the door you pick</strong> and drops a <strong>line of present bombs</strong> that hit everything, hidden zombies too",
+      "Every third flight drops a <strong>gold present</strong> worth bonus cash"
+    ],
+    keyNumbers: [
+      { label: "FLIGHT",          value: "Every <strong>8s → 5.75s</strong>, over the path to <strong>the door you pick</strong>" },
+      { label: "AUTO",            value: "Picks the door with the <strong>most zombies</strong>. Set it in a match" },
+      { label: "PRESENTS",        value: "<strong>4 → 8</strong> in a line along the zombies, far end first" },
+      { label: "EVERY PRESENT",   value: "<strong>6,800 → 145,000</strong> to <strong>everything</strong> within <strong>9 → 13</strong> studs, hidden zombies too" },
+      { label: "AT THE EDGE",     value: "<strong>50%</strong> of the damage. Full damage in the middle" },
+      { label: "GOLD PRESENT",    value: "Every <strong>3rd flight</strong>, worth <strong>$500 → $25,000</strong>" },
+      { label: "REACH",           value: "Zombies within <strong>80 → 140</strong> studs of the door" },
+      { label: "GET IT FROM",     value: "The <strong>Winter Shop</strong>, for Snowflakes" },
+      { label: "CASH TO MAX IT",  value: "<strong>$7,268,000</strong> in a match, for all <strong>9 levels</strong>" },
+      { label: "PLACEMENT LIMIT", value: "<strong>3</strong> per player" }
+    ],
+    levels: [
+      { level: 1, cashCost: 25000,   damage: "6,800",   presents: 4, reload: "8s",    goldPresent: "$500",    range: "80",  unlockCoins: 0 },
+      { level: 2, cashCost: 36000,   damage: "13,000",  presents: 4, reload: "7.75s", goldPresent: "$800",    range: "87",  unlockCoins: 25000 },
+      { level: 3, cashCost: 72000,   damage: "17,000",  presents: 5, reload: "7.5s",  goldPresent: "$1,500",  range: "95",  unlockCoins: 60000 },
+      { level: 4, cashCost: 145000,  damage: "28,000",  presents: 5, reload: "7s",    goldPresent: "$2,500",  range: "102", unlockCoins: 130000 },
+      { level: 5, cashCost: 290000,  damage: "38,000",  presents: 6, reload: "6.75s", goldPresent: "$4,000",  range: "110", unlockCoins: 260000 },
+      { level: 6, cashCost: 550000,  damage: "66,000",  presents: 6, reload: "6.5s",  goldPresent: "$6,500",  range: "117", unlockCoins: 450000 },
+      { level: 7, cashCost: 975000,  damage: "77,000",  presents: 7, reload: "6.25s", goldPresent: "$10,000", range: "125", unlockCoins: 775000 },
+      { level: 8, cashCost: 1775000, damage: "104,000", presents: 7, reload: "6s",    goldPresent: "$15,000", range: "132", unlockCoins: 1300000 },
+      { level: 9, cashCost: 3400000, damage: "145,000", presents: 8, reload: "5.75s", goldPresent: "$25,000", range: "140", unlockCoins: 2000000 }
+    ],
+    whereToGet: [
+      { source: "Winter Shop", chance: "Bought with <strong>Snowflakes</strong>" }
+    ]
+  },
+
   "Drone Hangar": {
     tags: ["DIVINE", "DRONES"],
     summaryStats: [
@@ -860,6 +901,77 @@ const INDEX_DETAILS = {
     ]
   },
 
+  "Snowball Launcher": {
+    tags: ["RARE", "ROLL"],
+    summaryStats: [
+      { label: `${ICON_DMG} DAMAGE`,    value: "12 → 960" },
+      { label: "❄️ ROLLS",              value: "+12 → +26 STUDS" },
+      { label: `${ICON_RELOAD} RELOAD`, value: "2.6s → 1.9s" },
+      { label: "💰 PLACE COST",         value: "$200" }
+    ],
+    bullets: [
+      "Fires a <strong>rolling snowball</strong> that hits <strong>every zombie it rolls through</strong>, hidden ones too, and <strong>knocks back</strong> regular zombies"
+    ],
+    keyNumbers: [
+      { label: "THE BALL",        value: "<strong>Rolls</strong> from the launcher through its target and <strong>12 → 26</strong> studs past it" },
+      { label: "HITS",            value: "<strong>Every zombie</strong> it rolls through, <strong>once each</strong>, hidden ones too" },
+      { label: "KNOCKBACK",       value: "Regular zombies are knocked <strong>3 → 7</strong> studs back. <strong>Bosses</strong> are not" },
+      { label: "TARGETS",         value: "Aims at <strong>visible</strong> zombies only. The ball hits whatever is in its way" },
+      { label: "GET IT FROM",     value: "The <strong>Winter Shop</strong>, for Snowflakes" },
+      { label: "CASH TO MAX IT",  value: "<strong>$148,770</strong> in a match, for all <strong>8 levels</strong>" },
+      { label: "PLACEMENT LIMIT", value: "<strong>14</strong> per player" }
+    ],
+    levels: [
+      { level: 1, cashCost: 200,   damage: "12",  reload: "2.6s", range: "34", rollsOn: "12", knock: "3",   unlockCoins: 0 },
+      { level: 2, cashCost: 420,   damage: "30",  reload: "2.5s", range: "36", rollsOn: "14", knock: "3.5", unlockCoins: 0 },
+      { level: 3, cashCost: 850,   damage: "60",  reload: "2.4s", range: "38", rollsOn: "16", knock: "4",   unlockCoins: 0 },
+      { level: 4, cashCost: 1900,  damage: "115", reload: "2.3s", range: "40", rollsOn: "18", knock: "4.5", unlockCoins: 0 },
+      { level: 5, cashCost: 4400,  damage: "205", reload: "2.2s", range: "43", rollsOn: "20", knock: "5",   unlockCoins: 600 },
+      { level: 6, cashCost: 11000, damage: "365", reload: "2.1s", range: "46", rollsOn: "22", knock: "5.5", unlockCoins: 2400 },
+      { level: 7, cashCost: 32000, damage: "600", reload: "2s",   range: "49", rollsOn: "24", knock: "6",   unlockCoins: 9500 },
+      { level: 8, cashCost: 98000, damage: "960", reload: "1.9s", range: "52", rollsOn: "26", knock: "7",   unlockCoins: 37500 }
+    ],
+    whereToGet: [
+      { source: "Winter Shop", chance: "Bought with <strong>Snowflakes</strong>" }
+    ]
+  },
+
+  "Cocoa Stand": {
+    tags: ["EPIC", "ECONOMY"],
+    isWaveFarm: true,
+    summaryStats: [
+      { label: `${ICON_FARMS} EARNS`, value: "$380 → $6,650 / WAVE" },
+      { label: "👑 BOSS WAVE",        value: "x1.5 → x4" },
+      { label: "💰 PLACE COST",       value: "$350" }
+    ],
+    bullets: [
+      "Earns <strong>cash every wave</strong>",
+      "Upgrades pay <strong>extra cash on boss waves</strong>"
+    ],
+    keyNumbers: [
+      { label: "PAYS",            value: "At the <strong>end of every wave</strong> your house survives" },
+      { label: "BOSS WAVES",      value: "Pay <strong>1.5x → 4x</strong> as much" },
+      { label: "QUICK WAVES",     value: "A cup takes <strong>12s</strong> to brew. A faster wave pays what brewed" },
+      { label: "IN PVP",          value: "Pays every <strong>30 seconds</strong> instead" },
+      { label: "GET IT FROM",     value: "The <strong>Winter Shop</strong>, for Snowflakes" },
+      { label: "CASH TO MAX IT",  value: "<strong>$94,200</strong> in a match, for all <strong>8 levels</strong>" },
+      { label: "PLACEMENT LIMIT", value: "<strong>8</strong> per player" }
+    ],
+    levels: [
+      { level: 1, cashCost: 350,   everyWave: "$380",   bossWave: "1.5x", bossWavePays: "$570",    unlockCoins: 0 },
+      { level: 2, cashCost: 800,   everyWave: "$900",   bossWave: "1.6x", bossWavePays: "$1,440",  unlockCoins: 0 },
+      { level: 3, cashCost: 1550,  everyWave: "$1,500", bossWave: "1.7x", bossWavePays: "$2,550",  unlockCoins: 0 },
+      { level: 4, cashCost: 3000,  everyWave: "$2,200", bossWave: "1.8x", bossWavePays: "$3,960",  unlockCoins: 200 },
+      { level: 5, cashCost: 5000,  everyWave: "$2,950", bossWave: "1.9x", bossWavePays: "$5,605",  unlockCoins: 600 },
+      { level: 6, cashCost: 11000, everyWave: "$3,950", bossWave: "2x",   bossWavePays: "$7,900",  unlockCoins: 2400 },
+      { level: 7, cashCost: 22500, everyWave: "$5,500", bossWave: "2.2x", bossWavePays: "$12,100", unlockCoins: 9500 },
+      { level: 8, cashCost: 50000, everyWave: "$6,650", bossWave: "4x",   bossWavePays: "$26,600", unlockCoins: 37500 }
+    ],
+    whereToGet: [
+      { source: "Winter Shop", chance: "Bought with <strong>Snowflakes</strong>" }
+    ]
+  },
+
   "Farm": {
     tags: ["COMMON", "ECONOMY"],
     isFarmPayout: true,
@@ -1041,6 +1153,41 @@ const INDEX_DETAILS = {
       { source: "Epic Chest",      chance: "<strong>5.2%</strong> per chest" },
       { source: "Mythic Chest",    chance: "<strong>10.4%</strong> per chest" },
       { source: "Legendary Chest", chance: "<strong>15.84%</strong> per chest" }
+    ]
+  },
+
+  "Aurora Beacon": {
+    tags: ["LEGENDARY", "REVEAL"],
+    isRangeBase: true,
+    summaryStats: [
+      { label: `${ICON_RANGE} RANGE`, value: "+10% → +35%" },
+      { label: "👁️ REVEAL",           value: "26 → 42" },
+      { label: "💰 PLACE COST",       value: "$8,000" }
+    ],
+    bullets: [
+      "Makes every tower next to it <strong>shoot further</strong> and <strong>reveals hidden zombies</strong> inside its ring, so <strong>any tower</strong> in range can shoot them"
+    ],
+    keyNumbers: [
+      { label: "RANGE BUFF",      value: "<strong>+10% → +35%</strong> for every other tower in reach" },
+      { label: "REVEALS",         value: "<strong>Hidden zombies</strong> in reach. <strong>Any tower</strong> that reaches one can shoot it" },
+      { label: "HIDDEN AGAIN",    value: "When it walks out, unless something else still reveals it" },
+      { label: "REACH",           value: "<strong>26 → 42</strong> studs" },
+      { label: "SEVERAL BEACONS", value: "Do not add up. The <strong>strongest</strong> one in reach counts" },
+      { label: "CASH TO MAX IT",  value: "<strong>$1,050,000</strong> in a match, for all <strong>8 levels</strong>" },
+      { label: "PLACEMENT LIMIT", value: "<strong>3</strong> per player" }
+    ],
+    levels: [
+      { level: 1, cashCost: 8000,   rangeBuff: "+10%", reach: "26", unlockCoins: 0 },
+      { level: 2, cashCost: 13000,  rangeBuff: "+13%", reach: "28", unlockCoins: 0 },
+      { level: 3, cashCost: 24000,  rangeBuff: "+16%", reach: "30", unlockCoins: 600 },
+      { level: 4, cashCost: 45000,  rangeBuff: "+19%", reach: "32", unlockCoins: 2000 },
+      { level: 5, cashCost: 85000,  rangeBuff: "+22%", reach: "34", unlockCoins: 6800 },
+      { level: 6, cashCost: 150000, rangeBuff: "+26%", reach: "36", unlockCoins: 21400 },
+      { level: 7, cashCost: 270000, rangeBuff: "+30%", reach: "39", unlockCoins: 68000 },
+      { level: 8, cashCost: 455000, rangeBuff: "+35%", reach: "42", unlockCoins: 201200 }
+    ],
+    whereToGet: [
+      { source: "Winter Event", chance: "Bought in the <strong>Winter Shop</strong>" }
     ]
   },
 
@@ -1773,6 +1920,104 @@ const INDEX_DETAILS = {
     whereToGet: [
       { source: "Exclusive",   chance: "<strong>Thanksgiving Event</strong>" },
       { source: "Harvest Egg", chance: "<strong>3%</strong> per egg" }
+    ]
+  },
+
+  "Winter Penguin": {
+    tags: ["EPIC", "EXCLUSIVE", "PET"],
+    buffColumnLabel: `${ICON_STARTCASH} START CASH`,
+    buff2ColumnLabel: "💰 CASH",
+    summaryStats: [
+      { label: `${ICON_STARTCASH} START CASH`, value: "+$200 → +$1,000" },
+      { label: "💰 CASH",                      value: "+10% → +20%" }
+    ],
+    bullets: [
+      "Everyone in your house starts the match with <strong>extra cash</strong>, and you earn <strong>more cash</strong> from everything during the match"
+    ],
+    keyNumbers: [
+      { label: "START CASH",           value: "For <strong>everyone</strong> in your house, once a match" },
+      { label: "CASH",                 value: "More from <strong>everything</strong> during the match" },
+      { label: "LEVEL UPS",            value: "Cost <strong>Snowflakes</strong> while the event runs" },
+      { label: "MORE OF THE SAME PET", value: "In one house the 2nd counts <strong>60%</strong>, the 3rd <strong>36%</strong>" }
+    ],
+    petLevels: [
+      { level: 1, buff: "+$200",   buff2: "+10%",   upgradeCoins: 0 },
+      { level: 2, buff: "+$400",   buff2: "+12.5%", upgradeCoins: 4000 },
+      { level: 3, buff: "+$600",   buff2: "+15%",   upgradeCoins: 15000 },
+      { level: 4, buff: "+$800",   buff2: "+17.5%", upgradeCoins: 60000 },
+      { level: 5, buff: "+$1,000", buff2: "+20%",   upgradeCoins: 250000 }
+    ],
+    whereToGet: [
+      { source: "Exclusive", chance: "<strong>Winter Event</strong>" }
+    ]
+  },
+
+  "Frost Dragon": {
+    tags: ["LEGENDARY", "EXCLUSIVE", "PET"],
+    buffColumnLabel: "👁️ REVEAL",
+    buff2ColumnLabel: "🧊 SLOWS",
+    buff3ColumnLabel: "⏳ COOLDOWN",
+    summaryStats: [
+      { label: "👁️ REVEAL",   value: "4s → 6s" },
+      { label: "🧊 SLOWS",    value: "+30% → +50%" },
+      { label: "⏳ COOLDOWN", value: "14s → 8s" }
+    ],
+    bullets: [
+      "Every few seconds it <strong>breathes frost</strong> at the nearest <strong>hidden zombie</strong>, <strong>revealing</strong> and <strong>slowing</strong> everything in the cone",
+      "With no hidden zombie near, it breathes at the biggest group"
+    ],
+    keyNumbers: [
+      { label: "EVERY",                 value: "<strong>14s → 8s</strong> by level, when a zombie is near your house" },
+      { label: "PICKS",                 value: "The nearest <strong>hidden zombie</strong> within <strong>55 studs</strong> of a door. None? The <strong>biggest group</strong>" },
+      { label: "THE CONE",              value: "<strong>30 studs</strong> long. It hits <strong>everything</strong> in it" },
+      { label: "SLOWS",                 value: "<strong>30% → 50%</strong> for <strong>4s → 6s</strong>. Bosses half as much" },
+      { label: "REVEALS",               value: "Hidden zombies for <strong>4s → 6s</strong>. <strong>Any tower</strong> can shoot them" },
+      { label: "SEVERAL FROST DRAGONS", value: "All breathe, but wait longer. Maxed: <strong>8s, 13s, 22s</strong>" },
+      { label: "GET IT FROM",           value: "The <strong>Winter Shop</strong>" },
+      { label: "LEVEL UPS",             value: "Cost <strong>Snowflakes</strong> while the event runs" }
+    ],
+    petLevels: [
+      { level: 1, buff: "4s",   buff2: "+30%", buff3: "14s",   upgradeCoins: 0 },
+      { level: 2, buff: "4.5s", buff2: "+35%", buff3: "12.5s", upgradeCoins: 15000 },
+      { level: 3, buff: "5s",   buff2: "+40%", buff3: "11s",   upgradeCoins: 60000 },
+      { level: 4, buff: "5.5s", buff2: "+45%", buff3: "9.5s",  upgradeCoins: 250000 },
+      { level: 5, buff: "6s",   buff2: "+50%", buff3: "8s",    upgradeCoins: 1000000 }
+    ],
+    whereToGet: [
+      { source: "Exclusive", chance: "<strong>Winter Event</strong>" }
+    ]
+  },
+
+  "Mini Krampus": {
+    tags: ["DIVINE", "EXCLUSIVE", "PET"],
+    buffColumnLabel: "🔔 BOSS",
+    buff2ColumnLabel: "⏳ HAUNT LASTS",
+    summaryStats: [
+      { label: "🔔 BOSS",        value: "+200% → +400%" },
+      { label: "⏳ HAUNT LASTS", value: "6s → 8s" }
+    ],
+    bullets: [
+      "When a boss lands its <strong>first hit on your door</strong>, he rings his bell and <strong>marks</strong> it: for a few seconds <strong>every tower hits it much harder</strong>",
+      "One mark per boss"
+    ],
+    keyNumbers: [
+      { label: "TRIGGERS",          value: "When a boss lands its <strong>first hit</strong> on your door" },
+      { label: "THE MARK",          value: "Every tower hits that boss <strong>+200% → +400%</strong> harder" },
+      { label: "LASTS",             value: "<strong>6s → 8s</strong> by level" },
+      { label: "ONE MARK",          value: "Per boss, ever. Marks <strong>never stack</strong>" },
+      { label: "SEVERAL KRAMPUSES", value: "The <strong>best one</strong> in the house marks" },
+      { label: "IN PVP",            value: "The bonus is <strong>half</strong> as big" },
+      { label: "LEVEL UPS",         value: "Cost <strong>Snowflakes</strong> while the event runs" }
+    ],
+    petLevels: [
+      { level: 1, buff: "+200%", buff2: "6s",   upgradeCoins: 0 },
+      { level: 2, buff: "+250%", buff2: "6.5s", upgradeCoins: 45000 },
+      { level: 3, buff: "+300%", buff2: "7s",   upgradeCoins: 180000 },
+      { level: 4, buff: "+350%", buff2: "7.5s", upgradeCoins: 750000 },
+      { level: 5, buff: "+400%", buff2: "8s",   upgradeCoins: 3000000 }
+    ],
+    whereToGet: [
+      { source: "Exclusive", chance: "<strong>Winter Event</strong>" }
     ]
   },
 
