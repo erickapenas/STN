@@ -560,7 +560,8 @@ const LoadoutsUI = {
     const rel = this.parseNum(lvData.reload);
     const poolMult = details.poolDuration || 1;
     const droneMult = lvData.drones ? (Number(lvData.drones) || 1) : 1;
-    let baseSingleDps = rel > 0 ? (dmg * poolMult * droneMult) / rel : 0;
+    const presentMult = lvData.presents ? (Number(lvData.presents) || 1) : 1;
+    let baseSingleDps = rel > 0 ? (dmg * poolMult * droneMult * presentMult) / rel : 0;
     if (lvData.crows && lvData.peckDmg && lvData.peckEvery) {
       const pDmg = this.parseNum(lvData.peckDmg);
       const pRel = this.parseNum(lvData.peckEvery);
